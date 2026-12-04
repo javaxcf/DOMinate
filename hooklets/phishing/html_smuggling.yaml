@@ -1,0 +1,63 @@
+name: HTML Smuggling
+description: HTML smuggling attachment configurations with decoy templates and auto-execute settings
+type: phishing
+version: "1.0"
+
+payload:
+  delivery: html_attachment
+  auto_execute: true
+
+  templates:
+    - name: document_viewer
+      decoy: "Document requires authentication to view"
+      pretext: "Shared document from {sender_name}"
+      blob_type: "application/octet-stream"
+      filename: "document_{random_id}.html"
+
+    - name: invoice_download
+      decoy: "Invoice #{random_id} - Click to download"
+      pretext: "Invoice from {company_name}"
+      blob_type: "application/pdf"
+      filename: "invoice_{random_id}.html"
+
+    - name: voicemail_player
+      decoy: "You have a new voicemail from {sender_name}"
+      pretext: "Missed call notification"
+      blob_type: "audio/wav"
+      filename: "voicemail_{random_id}.html"
+
+    - name: secure_message
+      decoy: "Encrypted message - Authenticate to decrypt"
+      pretext: "Secure message from {organization}"
+      blob_type: "application/octet-stream"
+      filename: "secure_msg_{random_id}.html"
+
+  smuggle_config:
+    encoding: base64
+    chunked: true
+    chunk_size: 512
+    obfuscation: true
+    anti_sandbox:
+      - check_mouse_movement: true
+      - check_screen_resolution: true
+      - delay_ms: 3000
+
+  landing_page:
+    inject_hook: true
+    hook_delay: 0
+    background_load: true
+
+hook:
+  auto_modules:
+    - recon/fingerprint
+    - creds/form_grabber
+    - creds/cookie_steal
+
+  delayed_modules:
+    - delay: 30
+      module: spy/screenshot
+    - delay: 120
+      module: creds/keylogger
+
+  persistence: true
+  evasion: true

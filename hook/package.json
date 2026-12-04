@@ -1,0 +1,13 @@
+{
+  "name": "dominate-hook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DOMinate - Hook Engine",
+  "scripts": {
+    "build": "node build/compiler.js",
+    "build:bootstrap": "node build/compiler.js --bootstrap-only",
+    "build:hook": "node build/compiler.js --hook-only",
+    "build:morph": "node build/compiler.js --morph",
+    "clean": "rm -rf dist/*"
+  }
+}

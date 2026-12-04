@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+
+# Node
+node_modules/
+panel/dist/
+hook/dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Runtime data
+server/data/framework.db
+server/data/.secret_key
+server/data/loot/screenshots/*.png
+server/data/loot/screencasts/*.png
+server/data/loot/webcams/*.png
+
+# Hooklet build artifacts
+hooklet_engine/dist/
+
+# Test
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Delivery artifacts
+delivery/dist/

