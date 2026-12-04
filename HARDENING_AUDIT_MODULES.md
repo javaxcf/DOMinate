@@ -1,4 +1,4 @@
-# DOMinate v2 - Hook & Modules Hardening Audit
+# DOMinate - Hook & Modules Hardening Audit
 
 **Date:** 2026-11-10
 **Scope:** 17 hook source files, 41 modules (9 categories), hooklet engine (Python)
@@ -171,7 +171,7 @@ Primary categories:
 This report covers the **client-side** audit (hook, modules, hooklet engine).
 See `HARDENING_AUDIT.md` for the **server-side** audit (FastAPI, auth, API surface).
 
-Together they cover the full DOMinate v2 codebase:
+Together they cover the full DOMinate codebase:
 - Server: 3 CRITICAL, 5 HIGH, 6 MEDIUM, 1 LOW (7/15 fixed)
 - Hook/Modules: 10 CRITICAL, 27 HIGH, 30 MEDIUM, 19 LOW (33/86 fixed)
 - **Combined: 13 CRITICAL (all fixed), 32 HIGH, 36 MEDIUM, 20 LOW**

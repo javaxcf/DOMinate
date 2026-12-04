@@ -1,4 +1,8 @@
-# DOMinate v2
+<p align="center">
+  <img src="panel/src/assets/logo.png" alt="DOMinate" width="600">
+</p>
+
+# DOMinate
 
 Modern browser post-exploitation framework. Inspired by BeEF, rebuilt with FastAPI, React, and WebSocket C2.
 
@@ -39,6 +43,10 @@ cd panel && npm install && cd ..
 ## Proxy Templates
 
 Pre-built YAML profiles: GitHub, Microsoft 365, Okta, AWS, Slack, Jira, Citrix, Google Workspace, Generic.
+
+## Testing
+
+Includes `targets/vuln-chat/app.py` — a vulnerable chat application for testing modules in a controlled environment.
 
 ## Disclaimer
 

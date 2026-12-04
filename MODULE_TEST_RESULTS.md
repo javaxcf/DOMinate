@@ -1,4 +1,4 @@
-# DOMinate v2 — Module Test Results
+# DOMinate — Module Test Results
 
 **Date:** 2026-11-09  
 **Target:** SecureChat (localhost:3001) — Stored XSS via chat  

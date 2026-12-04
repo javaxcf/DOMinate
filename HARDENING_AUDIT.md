@@ -1,4 +1,4 @@
-# DOMinate v2 — Server Hardening Audit
+# DOMinate — Server Hardening Audit
 
 **Date:** 2026-11-10  
 **Scope:** All server Python code (`server/`, `delivery/builders/`), models, and API surface  
