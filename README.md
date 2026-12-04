@@ -24,7 +24,7 @@ cd panel && npm install && cd ..
 
 - C2 Server: `http://localhost:8443`
 - Panel: `http://localhost:3000/panel/`
-- Default credentials: `java` / `mudar@123`
+- Default credentials: `admin` / `mudar@123`
 
 ## Stack
 

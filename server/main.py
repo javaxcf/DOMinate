@@ -115,10 +115,10 @@ class AuthMiddleware:
 
 async def _seed_default_user() -> None:
     async with AsyncSessionLocal() as db:
-        result = await db.execute(select(User).where(User.username == "java"))
+        result = await db.execute(select(User).where(User.username == "admin"))
         if result.scalar_one_or_none() is None:
             user = User(
-                username="java",
+                username="admin",
                 password_hash=hash_password("mudar@123"),
                 must_change_password=True,
             )
